@@ -17,27 +17,51 @@ for(const p of places){const o=document.createElement('option');o.value=p;o.text
 
 function createDialoguePdf(heading, dialogue) {
   const escapeText = value => value
-    .replace(/[‘’]/g, "'").replace(/…/g, "...").replace(/→/g, ">")
-    .replace(/·/g, "-").replace(/[^\x20-\x7e]/g, "?")
-    .replace(/[\\()]/g, "\\$&");
-  const stream = [
-    'BT /F1 22 Tf 48 790 Td (Lost in Sisaket) Tj',
-    '/F1 12 Tf 0 -26 Td (M4 Fundamental English - Unit 6) Tj',
-    '0 -24 Td (' + escapeText(heading) + ') Tj',
-    ...dialogue.flatMap(([role, speech]) => [
-      '0 -28 Td (Student ' + role + (role === 'A' ? ' - Tourist' : ' - Local') + ') Tj',
-      ...speech.match(/.{1,76}(?:\s|$)|.{1,76}/g).map(
-        line => '0 -17 Td (' + escapeText(line.trim()) + ') Tj'
-      )
-    ]),
-    'ET'
-  ].join('\n') + '\n';
+    .replace(/[‘’]/g, "'").replace(/[^\x20-\x7e·…›]/g, "?")
+    .replace(/[\\()]/g, "\\$&")
+    .replace(/·/g, "\\267").replace(/…/g, "\\205").replace(/›/g, "\\233");
+  const write = (font, size, color, x, y, value) =>
+    'BT /' + font + ' ' + size + ' Tf ' + color + ' rg 1 0 0 1 ' + x + ' ' + y +
+    ' Tm (' + escapeText(value) + ') Tj ET';
+  const commands = [
+    write('F2', 24, '.49 .09 .37', 44, 792, 'Lost in Sisaket'),
+    write('F1', 11, '.24 .34 .40', 44, 770, 'M4 Fundamental English · Unit 6'),
+    write('F2', 13, '.49 .09 .37', 44, 743, heading)
+  ];
+  let top = 725;
+  for (const [role, speech] of dialogue) {
+    const tourist = role === 'A';
+    const words = speech.trim().match(/.{1,74}(?:\s|$)|.{1,74}/g);
+    const height = 46 + (words.length - 1) * 16;
+    const bottom = top - height;
+    const right = 551;
+    const left = 44;
+    const radius = 9;
+    const bend = 5;
+    commands.push((tourist ? '.98 .90 .95' : '.91 .94 .98') + ' rg',
+      (left + radius) + ' ' + bottom + ' m',
+      (right - radius) + ' ' + bottom + ' l',
+      (right - radius + bend) + ' ' + bottom + ' ' + right + ' ' + (bottom + radius - bend) + ' ' + right + ' ' + (bottom + radius) + ' c',
+      right + ' ' + (top - radius) + ' l',
+      right + ' ' + (top - radius + bend) + ' ' + (right - radius + bend) + ' ' + top + ' ' + (right - radius) + ' ' + top + ' c',
+      (left + radius) + ' ' + top + ' l',
+      (left + radius - bend) + ' ' + top + ' ' + left + ' ' + (top - radius + bend) + ' ' + left + ' ' + (top - radius) + ' c',
+      left + ' ' + (bottom + radius) + ' l',
+      left + ' ' + (bottom + radius - bend) + ' ' + (left + radius - bend) + ' ' + bottom + ' ' + (left + radius) + ' ' + bottom + ' c h f',
+      write('F2', 10, tourist ? '.38 .13 .30' : '.16 .34 .45', 56, top - 16,
+        tourist ? 'STUDENT A · TOURIST' : 'STUDENT B · LOCAL'));
+    words.forEach((line, index) => commands.push(
+      write('F1', 13, '.13 .20 .25', 56, top - 33 - index * 16, line.trim().replaceAll('→', '›'))));
+    top = bottom - 7;
+  }
+  const stream = commands.join('\n') + '\n';
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
     '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
-    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
-    '<< /Length ' + stream.length + ' >>\nstream\n' + stream + 'endstream'
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 6 0 R >> >> /Contents 5 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Length ' + stream.length + ' >>\nstream\n' + stream + 'endstream',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'
   ];
   let pdf = '%PDF-1.4\n';
   const offsets = objects.map((object, index) => {
@@ -46,9 +70,9 @@ function createDialoguePdf(heading, dialogue) {
     return offset;
   });
   const xref = pdf.length;
-  pdf += 'xref\n0 6\n0000000000 65535 f \n';
+  pdf += 'xref\n0 7\n0000000000 65535 f \n';
   for (const offset of offsets) pdf += String(offset).padStart(10, '0') + ' 00000 n \n';
-  return pdf + 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+  return pdf + 'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
 }
 let dialoguePdfUrl;
 function prepareDialoguePdf() {

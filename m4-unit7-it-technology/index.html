@@ -1,0 +1,282 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#efad2c"><title>M4 Unit 7 · IT & Technology</title><style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;color:#223441;background:#fffaf1;--yellow:#f4c55b;--dark:#223441;--orange:#dc6620;--teal:#2f7775;--line:#e5e6e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(#fff8e8,#f8fbff 530px,#fff 1150px);color:var(--dark)}
+header{background:linear-gradient(128deg,#ed9b38,#f6c865 67%,#ffdc91);padding:26px 20px 27px;border-bottom:5px solid #f0bf4d}
+.hero{max-width:1020px;margin:auto;display:grid;grid-template-columns:1fr;align-items:center;gap:24px}
+.eyebrow{font-size:.78rem;letter-spacing:.11em;text-transform:uppercase;font-weight:850;color:#74450a}
+h1{font-size:clamp(2.05rem,5.3vw,3.9rem);line-height:1.05;letter-spacing:-.04em;color:#3b291b;margin:13px 0 12px}
+.subtitle{font-size:1.08rem;max-width:680px;line-height:1.6;margin:0}.hero-image{border:6px solid #fff9ed;box-shadow:0 12px 32px #86591b35;transform:rotate(2deg);border-radius:16px;overflow:hidden}.hero-image svg{width:100%;height:auto;display:block}
+.pill{display:inline-block;font-size:.73rem;font-weight:850;letter-spacing:.06em;color:#674514;background:#fff2bd;border-radius:8px;padding:6px 11px;margin-top:14px}
+main{max-width:1040px;margin:auto;padding:22px 18px 55px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin-bottom:17px}
+.navtab{border:2px solid #f1d6a0;background:#fffdf7;border-radius:14px;padding:14px 9px;min-height:68px;text-align:center;cursor:pointer;font:inherit;font-weight:800;color:#6a4619;box-shadow:0 3px 0 #eee0c0}
+.navtab.active{background:#ea7f28;color:white;border-color:#d86915;box-shadow:0 4px 0 #9e430f}.navtab.done{border-color:#9fbb97}.navtab:focus-visible,.btn:focus-visible,.tile:focus-visible,.slot:focus-visible{outline:3px solid #287cc8;outline-offset:3px}
+.panel{background:white;border:1.5px solid #e9e4d9;border-radius:22px;padding:25px;box-shadow:0 5px 21px #5b4b2512;margin:14px 0}
+.instruction{background:#fff2d4;border-left:5px solid #e89e37;padding:14px;border-radius:7px;margin:0 0 17px;line-height:1.65}
+.label{font-size:.78rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:#a34c17}.section-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}.number{display:grid;place-items:center;flex:none;background:#ef9b24;width:41px;height:41px;border-radius:12px;font-weight:900;color:#fff}h2{font-size:clamp(1.4rem,3vw,1.85rem);margin:0}h3{font-size:1.1rem;margin:12px 0}
+p{line-height:1.58}.muted{color:#647482}.note{font-size:.9rem;color:#526c7b}.badge{display:inline-flex;align-items:center;gap:7px;background:#eff6e9;border-radius:100px;color:#2b6334;padding:7px 13px;font-weight:800;font-size:.83rem}
+.bar{background:#f5eed9;height:10px;border-radius:100px;overflow:hidden;margin:16px 0 19px}.bar>div{height:100%;background:linear-gradient(90deg,#e8a82e,#e66723);transition:width .3s}
+.bank{display:flex;flex-wrap:wrap;gap:9px;padding:12px;background:#fff9eb;border:1.5px solid #edd7a6;border-radius:13px;margin:12px 0 16px}
+.tile{background:#fff1c9;color:#523d1c;border:2px solid #e0bd63;border-radius:11px;padding:9px 13px;font:inherit;font-weight:850;cursor:grab;min-height:45px}
+.tile.selected{background:#2d6982;color:white;border-color:#255d74}.tile:disabled{opacity:.38;cursor:default;filter:grayscale(.4)}
+.matchrows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.matchrow{display:flex;align-items:center;gap:10px;background:#f7fafb;border-radius:12px;padding:9px;min-height:68px}
+.normal{font-weight:850;flex:1;padding-left:9px}.arrow{font-size:1.3rem;color:#d0782c}.slot{border:2px dashed #b6c4cd;border-radius:10px;background:#fff;color:#38556a;padding:10px;min-height:46px;min-width:140px;font:inherit;font-weight:800;cursor:pointer;text-align:center}
+.slot.long{min-width:178px}.slot.filled{background:#e9f5fc;border-style:solid;border-color:#9bbbc9}.slot.over{background:#fff4bd;border-color:#e4a22c}.slot.good{background:#e6f6e8;border-color:#3d9962;border-style:solid}.slot.bad{background:#fff0dc;border-color:#d7893b;border-style:solid}
+.btn{border:0;background:#bd5619;color:white;padding:13px 21px;border-radius:11px;min-height:48px;font:inherit;font-weight:850;cursor:pointer}.btn:hover{filter:brightness(.96)}.btn:disabled{opacity:.45;cursor:default}.btn.secondary{background:#fff1d1;color:#86420d;border:1px solid #ebc185}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.feedback{padding:15px 17px;background:#f0f8e9;border-left:5px solid #61a36b;border-radius:9px;font-weight:750;line-height:1.5;margin-top:18px}.feedback.try{background:#fff4e7;border-left-color:#d8903c}
+.postcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.postcard{background:#fffdf9;border:2px solid #efd5af;border-radius:18px;overflow:hidden;box-shadow:0 4px 13px #64502e0b}
+.postcard-media{height:158px;background:#e9f3f6;overflow:hidden}.postcard-media>img,.postcard-media>svg{height:100%;width:100%;object-fit:cover;display:block}.postcard .body{padding:17px}.place{font-size:.77rem;letter-spacing:.1em;font-weight:900;color:#a45b2f;text-transform:uppercase}.postcard p{margin:9px 0 0;line-height:2.4}.postcard .slot{min-width:130px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;min-height:43px;padding:5px 11px;margin:2px 1px}
+.ruleimage{border:2px solid #f0deb5;border-radius:14px;display:block;width:100%;height:auto;margin:16px 0}.rulecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rulecard{background:#f7faff;border:1.5px solid #d8e5ee;border-radius:12px;padding:13px}.rulecard b{display:block;font-size:1.15rem}.rulecard b.very{color:#2c844c}.rulecard b.really{color:#2166a2}.rulecard b.absolutely{color:#8546a4}
+.rulesgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ruleitem{background:#f8fafb;padding:13px;border-radius:12px;border:1px solid #d9e5eb}.ruleitem p{margin:0 0 7px;font-weight:750}.ruleoptions{display:flex;gap:6px;flex-wrap:wrap}.option{border-radius:9px;padding:8px 12px;border:1.5px solid #aabecb;font:inherit;background:white;cursor:pointer;color:#344e65;font-weight:700}.option.picked{background:#2b738e;color:white;border-color:#2b738e}.ruleitem.good{border-color:#68ae80;background:#f2fbf3}.ruleitem.bad{border-color:#dda37f;background:#fff8f0}
+.reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.review{border:1.5px solid #eadac2;border-radius:16px;overflow:hidden;background:#fffdfa}.review img{height:115px;width:100%;object-fit:cover;display:block}.review .body{padding:14px}.wrong{background:#ffe7df;color:#9d3f21;text-decoration:line-through;font-weight:850;border-radius:5px;padding:2px 5px}.review .choice{display:block;width:100%;background:#fff;color:#2e4961;border:1.5px solid #d2dde5;border-radius:9px;padding:10px;margin-top:7px;text-align:left;font:inherit;cursor:pointer}.review .choice.picked{background:#e3f2fb;border-color:#458bb1}.review.good{border-color:#49a170}.review.bad{border-color:#d79052}
+.pdfbox{background:#fff0cd;border:2px solid #eab95a;border-radius:16px;padding:19px}.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.glossary div{padding:9px;background:#f6f9fb;border-radius:9px}.glossary b{color:#96501e}.glossary span{color:#627584}
+.hidden{display:none!important}footer{color:#677583;font-size:.8rem;margin:22px 0 0;text-align:center}
+@media(max-width:750px){.hero{grid-template-columns:1fr}.hero-image{max-width:340px}.matchrows,.postcards,.rulesgrid,.reviews{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(2,1fr)}.panel{padding:17px}.rulecards{grid-template-columns:1fr}}
+@media(max-width:420px){main{padding:15px 11px}.slot{min-width:116px;max-width:57vw;font-size:.88rem}.slot.long{min-width:120px}.matchrow{gap:7px}.postcard .slot{display:inline-flex;min-width:115px}.normal{min-width:72px}.btn{flex:1}.hero{gap:12px}}
+.navtab.active{background:#a94c13}.normal{min-width:34px;overflow-wrap:anywhere}.picture{font-size:2rem}.field{display:block;margin:12px 0}.field select,.field input,.field textarea{display:block;width:100%;max-width:35rem;margin-top:5px;padding:10px;font:inherit;border:1px solid #879dad;border-radius:8px}.field textarea{min-height:75px}.quiz-options{display:flex;flex-wrap:wrap;gap:12px}.quiz-options label{padding:8px}.option-row{margin:10px 0}.matchrow{min-width:0}.slot{overflow-wrap:anywhere}.feedback:focus{outline:2px solid #287cc8}.guide{margin-top:16px}</style></head><body>
+<header><div class="hero"><div><div class="eyebrow">M4 · Fundamental English · Get Involved! Level 3</div><h1>IT &amp; Technology</h1><p class="subtitle">Unit 7 vocabulary · Student Book pp. 84–85 · Exercises 1–5</p></div></div></header><main>
+<nav class="tabs" aria-label="Exercises"><button class="navtab" data-stage="0">1 · Picture match</button><button class="navtab" data-stage="1">2 · Listen and describe</button><button class="navtab" data-stage="2">3 · Tech style quiz</button><button class="navtab" data-stage="3">4 · Collocations</button><button class="navtab" data-stage="4">5 · Pair speaking</button></nav>
+<div class="panel"><span class="badge" id="progressText"></span> <button class="btn secondary hidden" id="viewComplete">View completion</button><div class="bar" aria-hidden="true"><div id="activityProgress"></div></div></div>
+<section id="stage0" class="panel hidden"><div class="section-head"><span class="number">1</span><h2>Picture match</h2></div><p class="instruction">Match the eight pictures with the IT words. Tap a tile and then a blank, or drag it into place.</p><div class="bank" id="matchBank"></div><div class="matchrows" id="matchRows"></div><label class="field">Can you name another device or a part of a device? <input id="extra" placeholder="e.g. keyboard" maxlength="100"></label><div class="actions"><button class="btn" id="check0">Check answers</button><button class="btn secondary hidden" id="next0">Next exercise</button></div><div role="status" id="feedback0" class="feedback hidden"></div></section>
+<section id="stage1" class="panel hidden"><div class="section-head"><span class="number">2</span><h2>Listen and describe</h2></div><p class="instruction">Listen to Track 44 with your teacher, or play these five practice clues. Choose the IT word for each clue, then describe the three other words to your partner.</p><button id="listen" class="btn secondary">Play practice clues</button> <details><summary>Read the practice clues if audio is unavailable</summary><ol id="transcript"></ol></details><div class="rulesgrid" id="listening"></div><label class="field">Write one clue you used with your partner. <textarea id="clue" maxlength="220" placeholder="Think about comment, profile or privacy settings."></textarea></label><label><input id="described" type="checkbox"> We described the three remaining words.</label><div class="actions"><button class="btn" id="check1">Check answers</button><button class="btn secondary hidden" id="next1">Next exercise</button></div><div role="status" id="feedback1" class="feedback hidden"></div></section>
+<section id="stage2" class="panel hidden"><div class="section-head"><span class="number">3</span><h2>Tech style quiz</h2></div><p class="instruction">Review the words with your partner. Then answer all ten questions about your tech habits. Choose the answer that best fits you.</p><details><summary>IT word meanings</summary><dl id="glossary"></dl></details><div id="quiz" class="rulesgrid"></div><div class="actions"><button class="btn" id="check2">Finish quiz</button><button class="btn secondary hidden" id="next2">Next exercise</button></div><div role="status" id="feedback2" class="feedback hidden"></div></section>
+<section id="stage3" class="panel hidden"><div class="section-head"><span class="number">4</span><h2>Collocations</h2></div><p class="instruction">Match each verb with the noun phrase used in the quiz. Tap or drag the phrases into place.</p><div class="bank" id="clozeBank"></div><div class="matchrows" id="clozeRows"></div><div class="actions"><button class="btn" id="check3">Check answers</button><button class="btn secondary hidden" id="next3">Next exercise</button></div><div role="status" id="feedback3" class="feedback hidden"></div></section>
+<section id="stage4" class="panel hidden"><div class="section-head"><span class="number">5</span><h2>Pair speaking</h2></div><p class="instruction">Choose how often you do each activity. Ask your partner, then switch roles. Try “How often do you check your phone?” and “I usually check my phone after school.”</p><div class="rulesgrid" id="habits"></div><label class="field">Write one sentence comparing your habits. <textarea id="comparison" maxlength="240" placeholder="I often …, but my partner usually …"></textarea></label><label><input id="compared" type="checkbox"> We compared our answers and switched roles.</label><div class="actions"><button class="btn" id="check4">Finish pair speaking</button><button class="btn secondary hidden" id="next4">View completion</button></div><div role="status" id="feedback4" class="feedback hidden"></div></section>
+<section class="panel hidden" id="complete"><h2>Worksheet complete</h2><p>Hand in your completion PDF in the Unit 7 Student Book assignment in Google Classroom. Your Classroom account identifies your hand-in.</p><div class="actions"><button class="btn" id="receipt">Download completion PDF</button><button class="btn secondary" id="viewReceipt">Open completion PDF</button></div></section>
+<aside class="pdfbox guide"><button class="btn secondary" id="study">Download study guide PDF</button></aside></main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const words=['profile','video game','app','social networking sites','privacy settings','instant messaging','password','comment'];
+const pictures=['👤','🎮','🗺️','👥','🔒','💬','📱••••','🗨️'];
+const verbs=['change','update','report','post','tag','upload','check','set'];
+const phrases=['privacy settings','your profile','a problem','a comment','a friend','a photo','your phone','a password'];
+const TILES=[2,7,5,6,4,0,3,1].map(i=>words[i]);
+const BANK_ORDER=[3,4,7,5,2,0,6,1].map(i=>phrases[i]);
+const clues=[
+ ['You play it on a console or a computer.','video game'],
+ ['You enter this secret word or code to get into your account.','password'],
+ ['It lets you send a message that your friend gets right away.','instant messaging'],
+ ['You can download this program to use maps or take notes on your phone.','app'],
+ ['People use these websites to share photos and keep in touch.','social networking sites']
+];
+const prompts=[
+ ['How many apps do you have?','0–50','More than 50'],
+ ['How often do you check your phone?','Only a few times a day','Many times a day'],
+ ['How many instant messages do you send each day?','A few','A lot'],
+ ['How often do you update your profile?','Rarely','Often'],
+ ['Do you tag friends in photos?','Rarely or never','Sometimes or often'],
+ ['Have you regretted posting a comment or uploading a photo?','Never','Yes, at least once'],
+ ['Have you ever deleted one of your posts?','Yes','No'],
+ ['Do you know how to set a strong password?','I need help','I can do it'],
+ ['Can you change privacy settings and report a problem?','I need help','I can do both'],
+ ['Have you installed antivirus software?','No or I’m unsure','Yes']
+];
+const glossary=[
+ ['app','a program on a phone or other device'],['check','look at something to see what is there'],
+ ['instant message','a message sent and received right away'],['update','add new information'],
+ ['tag','link a person to a photo or post'],['post','publish a message or comment online'],
+ ['upload','send a file or photo from your device to a website'],['delete','remove something'],
+ ['set','choose or create a setting or password'],['change','make something different'],
+ ['report','tell the service that there is a problem'],['install antivirus software','add a program that helps protect a device from viruses']
+];
+const KEY='M4_FE_UNIT7_IT_EX1_5_V1';
+const cleanState=()=>({stage:0,completed:Array(5).fill(false),matching:Array(8).fill(''),cloze:Array(8).fill(''),listening:Array(5).fill(''),quiz:Array(10).fill(''),habits:Array(8).fill(''),clue:'',extra:'',comparison:'',described:false,compared:false,finished:''});
+let state=cleanState();
+try { const previous=JSON.parse(localStorage.getItem(KEY)); if(previous) state={...state,...previous}; } catch {}
+let selected={matching:'',cloze:''};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+function feedback(i,message,done){const f=$('feedback'+i);f.classList.remove('hidden');f.classList.toggle('try',!done);f.textContent=message;}
+function resetFeedback(prefix,stage){state.completed[stage]=false;state.finished='';$('feedback'+stage).classList.add('hidden');updateUI();save();}
+function updateUI(){
+  document.querySelectorAll('.navtab').forEach((b,i)=>{const active=i===state.stage;b.classList.toggle('active',active);b.classList.toggle('done',state.completed[i]);b.setAttribute('aria-current',active?'step':'false');});
+  const count=state.completed.filter(Boolean).length;
+  $('viewComplete').classList.toggle('hidden',count!==5||state.stage===5);
+  $('progressText').textContent=count+' of 5 exercises completed';
+  $('activityProgress').style.width=count/5*100+'%';
+  state.completed.forEach((done,i)=>$('next'+i).classList.toggle('hidden',i===4?count!==5:!done));
+}
+function showStage(n){state.stage=n===5&&!state.completed.every(Boolean)?state.completed.indexOf(false):n;document.querySelectorAll('main>section.panel').forEach(sec=>sec.classList.add('hidden'));$(state.stage===5?'complete':'stage'+state.stage).classList.remove('hidden');updateUI();save();window.scrollTo({top:0,behavior:'auto'});}
+document.querySelectorAll('.navtab').forEach(b=>b.addEventListener('click',()=>showStage(Number(b.dataset.stage))));
+function moveWord(type,i,word){const arr=state[type],prev=arr.indexOf(word);if(prev>=0&&prev!==i)arr[prev]='';arr[i]=word;selected[type]='';resetFeedback(type==='matching'?'match':'cloze',type==='matching'?0:3);if(type==='matching')renderMatch();else renderCloze();}
+function clearWord(type,i){state[type][i]='';selected[type]='';resetFeedback(type==='matching'?'match':'cloze',type==='matching'?0:3);if(type==='matching')renderMatch();else renderCloze();}
+function makeChip(type,word){const b=document.createElement('button');b.type='button';b.className='tile';b.textContent=word;const used=state[type].includes(word);b.disabled=used;b.draggable=!used;b.classList.toggle('selected',selected[type]===word);b.addEventListener('click',()=>{selected[type]=selected[type]===word?'':word;type==='matching'?renderMatch():renderCloze()});b.addEventListener('dragstart',e=>{selected[type]=word;e.dataTransfer.setData('text/plain',word);e.dataTransfer.effectAllowed='move'});return b;}
+function makeSlot(type,i,long=false){const b=document.createElement('button');b.type='button';const word=state[type][i];b.className='slot'+(long?' long':'')+(word?' filled':'');b.textContent=word||'Tap to place';b.setAttribute('aria-label',`${type} blank ${i+1}: ${word||'empty'}`);b.addEventListener('click',()=>{if(selected[type])moveWord(type,i,selected[type]);else if(state[type][i])clearWord(type,i)});b.addEventListener('dragover',e=>{e.preventDefault();b.classList.add('over')});b.addEventListener('dragleave',()=>b.classList.remove('over'));b.addEventListener('drop',e=>{e.preventDefault();b.classList.remove('over');const word=e.dataTransfer.getData('text/plain')||selected[type];if(word&&((type==='matching'?TILES:BANK_ORDER).includes(word)))moveWord(type,i,word)});return b;}
+
+function renderMatching(type, labels, tiles, bankId, rowsId){
+  $(bankId).replaceChildren(...tiles.map(word=>makeChip(type,word)));
+  $(rowsId).replaceChildren(...labels.map((label,i)=>{
+    const row=document.createElement('div');
+    row.className='matchrow';
+    const prompt=document.createElement('span');
+    prompt.className='normal'+(type==='matching'?' picture':'');
+    prompt.textContent=type==='matching'?(i+1)+' '+label:label;
+    const slot=makeSlot(type,i);
+    slot.setAttribute('aria-label',(type==='matching'?'Picture '+(i+1):label)+': '+(state[type][i]||'empty'));
+    row.append(prompt,slot);
+    return row;
+  }));
+}
+function renderMatch(){renderMatching('matching',pictures,TILES,'matchBank','matchRows');}
+function renderCloze(){renderMatching('cloze',verbs,BANK_ORDER,'clozeBank','clozeRows');}
+function selectRows(root,key,labels,options,stage){
+  labels.forEach((label,i)=>{
+    const field=document.createElement('label');
+    field.className='field ruleitem';
+    field.textContent=label;
+    const select=document.createElement('select');
+    select.add(new Option('Choose…',''));
+    options.forEach(value=>select.add(new Option(value,value)));
+    select.value=state[key][i];
+    select.onchange=()=>{state[key][i]=select.value;field.classList.remove('good','bad');resetFeedback(key,stage);};
+    field.append(select);
+    $(root).append(field);
+  });
+}
+selectRows('listening','listening',clues.map((_,i)=>'Clue '+(i+1)),TILES,1);
+selectRows('habits','habits',['change my privacy settings','update my profile','report a problem','post a comment','tag a friend','upload a photo','check my phone','set a password'],['Never','Rarely','Sometimes','Often','Usually','Always'],4);
+for(const [term,meaning] of glossary){
+  const dt=document.createElement('dt');
+  const dd=document.createElement('dd');
+  dt.textContent=term;
+  dd.textContent=meaning;
+  $('glossary').append(dt,dd);
+}
+clues.forEach(([line])=>{const li=document.createElement('li');li.textContent=line;$('transcript').append(li);});
+$('listen').onclick=()=>{
+  if(!('speechSynthesis' in window)){$('transcript').parentElement.open=true;return;}
+  speechSynthesis.cancel();
+  clues.forEach(([line],i)=>{
+    const cue=new SpeechSynthesisUtterance('Number '+(i+1)+'. '+line);
+    cue.lang='en-GB';
+    cue.rate=.82;
+    cue.onerror=event=>{if(!['canceled','interrupted'].includes(event.error))$('transcript').parentElement.open=true;};
+    speechSynthesis.speak(cue);
+  });
+};
+prompts.forEach(([question,...choices],i)=>{
+  const group=document.createElement('fieldset');
+  group.className='ruleitem';
+  const legend=document.createElement('legend');
+  legend.textContent=(i+1)+'. '+question;
+  group.append(legend);
+  choices.forEach((choice,j)=>{
+    const label=document.createElement('label');
+    label.className='field';
+    const radio=document.createElement('input');
+    radio.type='radio';
+    radio.name='quiz'+i;
+    radio.checked=state.quiz[i]===String(j);
+    radio.onchange=()=>{state.quiz[i]=String(j);resetFeedback('quiz',2);};
+    label.append(radio,' '+choice);
+    group.append(label);
+  });
+  $('quiz').append(group);
+});
+for(const [id,stage] of [['extra',0],['clue',1],['described',1],['comparison',4],['compared',4]]){
+  const field=$(id);
+  const isCheck=field.type==='checkbox';
+  if(isCheck)field.checked=state[id];else field.value=state[id];
+  field.addEventListener('input',()=>{
+    state[id]=isCheck?field.checked:field.value;
+    if(id==='extra')save();else resetFeedback(id,stage);
+  });
+}
+function checkGroup(selector,answers,key){
+  let allCorrect=true;
+  document.querySelectorAll(selector).forEach((element,i)=>{
+    const result=state[key][i]===answers[i];
+    element.classList.toggle('good',result);
+    element.classList.toggle('bad',!result);
+    allCorrect=allCorrect&&result;
+  });
+  return allCorrect;
+}
+function finish(i,done,good,retry){
+  state.completed[i]=done;
+  if(state.completed.every(Boolean))state.finished ||= new Date().toISOString();
+  else state.finished='';
+  const remaining=state.completed.indexOf(false);
+  feedback(i,done&&remaining!==-1&&i===4?good+' Return to exercise '+(remaining+1)+' to finish.':done?good:retry,done);
+  save();
+  updateUI();
+}
+$('check0').onclick=()=>finish(0,checkGroup('#matchRows .slot',words,'matching'),'All pictures matched.','Review the highlighted matches and try again.');
+$('check1').onclick=()=>{
+  const correct=checkGroup('#listening label',clues.map(c=>c[1]),'listening');
+  finish(1,correct&&state.described&&state.clue.trim().length>0,'Listening and descriptions complete.',correct?'Write one clue and confirm you described the words together.':'Listen again and review the highlighted clues.');
+};
+$('check2').onclick=()=>{
+  const answered=state.quiz.every(Boolean);
+  const choices=state.quiz.filter(x=>x==='1').length;
+  const summary=choices>=6?'You chose the more frequent or confident option on most questions.':choices<=4?'You chose the less frequent or confident option on most questions.':'Your answers show a mix of tech habits.';
+  finish(2,answered,summary+' Compare your answers and discuss one safe online habit.','Choose an answer for each question.');
+};
+$('check3').onclick=()=>finish(3,checkGroup('#clozeRows .slot',phrases,'cloze'),'All collocations matched.','Review the highlighted phrases and try again.');
+$('check4').onclick=()=>finish(4,state.habits.every(Boolean)&&state.compared&&state.comparison.trim().length>0,'Pair speaking complete.','Choose how often you do each activity, write your comparison and confirm you spoke with your partner.');
+for(let i=0;i<5;i++)$('next'+i).onclick=()=>showStage(i+1);
+
+$('viewComplete').onclick=()=>showStage(5);
+function pdfDocument(title,lines){
+  const escape=text=>text.normalize('NFKD').replace(/[^\x20-\x7e]/g,' ').replace(/[\\()]/g,char=>'\\'+char);
+  const stream=['BT','/F1 20 Tf','50 790 Td','('+escape(title)+') Tj','/F1 11 Tf','0 -32 Td',...lines.flatMap(line=>['('+escape(line)+') Tj','0 -18 Td']),'ET'].join('\n');
+  const objects=[
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Count 1 /Kids [3 0 R] >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    '<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream'
+  ];
+  let body='%PDF-1.4\n';
+  const offsets=objects.map((object,i)=>{const offset=body.length;body+=(i+1)+' 0 obj\n'+object+'\nendobj\n';return offset;});
+  const xref=body.length;
+  body+='xref\n0 6\n0000000000 65535 f \n';
+  body+=offsets.map(offset=>String(offset).padStart(10,'0')+' 00000 n \n').join('');
+  body+='trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n';
+  return new Blob([body],{type:'application/pdf'});
+}
+function openPdf(title,lines,filename,view=false){
+  const url=URL.createObjectURL(pdfDocument(title,lines));
+  const link=document.createElement('a');
+  link.href=url;
+  if(view){link.target='_blank';link.rel='noopener';}else link.download=filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function receipt(view){
+  if(!state.completed.every(Boolean)||!state.finished)return;
+  const stamp=new Intl.DateTimeFormat('en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Bangkok'}).format(new Date(state.finished));
+  openPdf('IT & Technology - Completion',[
+    'Satreesiriket School | M4 Fundamental English',
+    'Get Involved! Level 3 | Unit 7 | Student Book pp. 84-85',
+    'Completed on this device: '+stamp+' (Bangkok time)',
+    '',
+    'Exercise 1: Picture match - completed',
+    'Exercise 2: Listening and partner descriptions - completed',
+    'Exercise 3: Tech style quiz - completed',
+    'Exercise 4: Collocations - completed',
+    'Exercise 5: Pair speaking - completed',
+    '',
+    'Attach this PDF to the Unit 7 Student Book assignment in Google Classroom.',
+    'Your Classroom account identifies your hand-in.'
+  ],'M4_Unit7_Completion.pdf',view);
+}
+$('receipt').onclick=()=>receipt(false);
+$('viewReceipt').onclick=()=>receipt(true);
+$('study').onclick=()=>openPdf('IT & Technology - Study Guide',[
+  'M4 Fundamental English | Unit 7 | Student Book pp. 84-85','',
+  'IT vocabulary',words.slice(0,4).join(' / '),words.slice(4).join(' / '),'',
+  'Useful technology verbs',
+  ...glossary.map(([term,meaning])=>term+' - '+meaning),'',
+  'Collocations from Exercise 4',
+  ...verbs.map((verb,i)=>verb+' '+phrases[i]),'',
+  'Speaking practice',
+  'How often do you check your phone?',
+  'I usually check my phone after school.',
+  'I sometimes upload photos, but my partner rarely uploads photos.'
+],'M4_Unit7_Study_Guide.pdf');
+renderMatch();
+renderCloze();
+showStage(state.stage);
+</script></main></body></html>
